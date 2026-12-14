@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دانشنامه جامع ریاضیات</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#0b1120;
+ color:#f1f5f9;
+}
+header{
+ padding:28px 18px;
+ text-align:center;
+ background:linear-gradient(135deg,#142c50,#173e68,#245b83);
+}
+header h1{margin:0 0 10px;font-size:25px}
+header p{color:#cbd5e1;font-size:13px}
+.container{max-width:950px;margin:auto;padding:18px}
+.search{
+ width:100%;padding:15px;
+ border-radius:12px;border:1px solid #334155;
+ background:#172235;color:white;font-size:15px;
+ outline:none;margin:12px 0 20px;
+}
+h2{font-size:19px;color:#7dd3fc}
+.categories{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+ gap:12px;
+}
+.category{
+ background:#172235;border:1px solid #334155;
+ border-radius:14px;padding:17px 10px;
+ text-align:center;cursor:pointer;
+ transition:.2s;
+}
+.category:hover{background:#23476a;transform:translateY(-3px)}
+.category span{font-size:25px}
+.category h3{font-size:14px}
+#lessons{margin-top:25px}
+.lesson{
+ background:#172235;padding:18px;
+ border-radius:13px;margin:12px 0;
+ border:1px solid #334155;
+}
+.lesson h3{color:#7dd3fc}
+.formula{
+ direction:ltr;text-align:center;
+ background:#0b1425;padding:17px;
+ border-radius:10px;font-size:19px;
+ color:#facc15;margin:15px 0;
+ overflow-wrap:anywhere;
+}
+.description{line-height:2;font-size:14px;color:#d1d5db}
+button{
+ border:0;border-radius:9px;padding:10px 15px;
+ background:#1685bd;color:white;cursor:pointer;
+ margin-top:10px;font-size:13px;
+}
+button:hover{background:#0e6594}
+.back{background:#475569}
+footer{text-align:center;padding:30px;color:#94a3b8;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📘 دانشنامه جامع ریاضیات</h1>
+<p>مرجعی برای یادگیری، درک و حل مسائل ریاضی</p>
+</header>
+
+<div class="container">
+
+<input class="search" id="search"
+placeholder="🔍 جست‌وجوی موضوع، فرمول یا مبحث..."
+oninput="searchLessons()">
+
+<h2>شاخه‌های ریاضیات</h2>
+
+<div class="categories">
+<div class="category" onclick="showCategory('algebra')">
+<span>➗</span><h3>جبر</h3>
+</div>
+<div class="category" onclick="showCategory('calculus')">
+<span>📈</span><h3>حساب دیفرانسیل و انتگرال</h3>
+</div>
+<div class="category" onclick="showCategory('complex')">
+<span>🔢</span><h3>اعداد مختلط</h3>
+</div>
+<div class="category" onclick="showCategory('geometry')">
+<span>📐</span><h3>هندسه</h3>
+</div>
+<div class="category" onclick="showCategory('trig')">
+<span>📏</span><h3>مثلثات</h3>
+</div>
+<div class="category" onclick="showCategory('statistics')">
+<span>📊</span><h3>آمار و احتمال</h3>
+</div>
+</div>
+
+<div id="lessons">
+<h2>📚 مطالب آموزشی</h2>
+<div id="lessonList"></div>
+</div>
+
+<footer>
+دانشنامه جامع ریاضیات | نسخه ۱.۰
+<br><br>
+ساخته‌شده برای یادگیری عمیق ریاضیات
+</footer>
+
+</div>
+
+<script>
+const data = {
+
+algebra:[
+{
+title:"اتحاد مربع دو جمله‌ای",
+formula:"(a+b)² = a² + 2ab + b²",
+desc:"مربع مجموع دو عبارت برابر است با مربع عبارت اول، به‌علاوه دو برابر حاصل‌ضرب آن دو، به‌علاوه مربع عبارت دوم.",
+example:"(x+3)² = x² + 6x + 9"
+},
+{
+title:"اتحاد مزدوج",
+formula:"(a+b)(a-b) = a²-b²",
+desc:"حاصل‌ضرب مجموع و تفاضل دو عبارت برابر تفاضل مربع‌های آن دو است.",
+example:"(x+4)(x-4) = x²-16"
+},
+{
+title:"اتحاد مربع سه جمله‌ای",
+formula:"(a+b+c)² = a²+b²+c²+2ab+2ac+2bc",
+desc:"برای بسط مربع سه جمله، مربع هر جمله و دو برابر حاصل‌ضرب تمام جفت‌های ممکن را جمع می‌کنیم.",
+example:"(x+2+3)² = x²+10x+25"
+}
+],
+
+calculus:[
+{
+title:"تعریف مشتق",
+formula:"f'(x) = lim [f(x+h)-f(x)]/h",
+desc:"مشتق نرخ تغییر لحظه‌ای تابع را نشان می‌دهد. حد عبارت بالا برای h به صفر در نظر گرفته می‌شود.",
+example:"اگر f(x)=x² باشد، مشتق آن برابر 2x است."
+},
+{
+title:"مشتق توان",
+formula:"d(xⁿ)/dx = nxⁿ⁻¹",
+desc:"توان به‌عنوان ضریب به جلوی عبارت می‌آید و یک واحد از توان کم می‌شود.",
+example:"f(x)=x⁵ → f'(x)=5x⁴"
+},
+{
+title:"حد تابع",
+formula:"lim f(x) = L",
+desc:"حد بیان می‌کند که مقدار تابع هنگام نزدیک شدن متغیر به یک نقطه، به چه عددی نزدیک می‌شود.",
+example:"lim(x→2) (x+3) = 5"
+},
+{
+title:"قاعده زنجیره‌ای",
+formula:"(f(g(x)))' = f'(g(x)) × g'(x)",
+desc:"برای مشتق تابع مرکب، مشتق تابع بیرونی را محاسبه می‌کنیم و در مشتق تابع داخلی ضرب می‌کنیم.",
+example:"(x²+1)³ → 6x(x²+1)²"
+},
+{
+title:"انتگرال توان",
+formula:"∫xⁿ dx = xⁿ⁺¹/(n+1) + C",
+desc:"برای n مخالف منفی یک، یک واحد به توان اضافه می‌کنیم و بر توان جدید تقسیم می‌کنیم.",
+example:"∫x² dx = x³/3 + C"
+}
+],
+
+complex:[
+{
+title:"تعریف عدد مختلط",
+formula:"z = a + bi",
+desc:"عدد مختلط از یک قسمت حقیقی و یک قسمت موهومی تشکیل شده است. در این رابطه i² برابر منفی یک است.",
+example:"z = 3 + 2i"
+},
+{
+title:"مزدوج عدد مختلط",
+formula:"z̄ = a - bi",
+desc:"برای به‌دست‌آوردن مزدوج، علامت قسمت موهومی را تغییر می‌دهیم.",
+example:"z=3+4i → z̄=3-4i"
+},
+{
+title:"اندازه عدد مختلط",
+formula:"|z| = √(a²+b²)",
+desc:"اندازه عدد مختلط فاصله نقطه متناظر آن از مبدأ صفحه مختلط است.",
+example:"|3+4i| = √(9+16) = 5"
+},
+{
+title:"ضرب عدد مختلط در مزدوج",
+formula:"z × z̄ = a²+b²",
+desc:"حاصل‌ضرب یک عدد مختلط در مزدوج آن همیشه یک عدد حقیقی نامنفی است.",
+example:"(3+4i)(3-4i)=25"
+},
+{
+title:"فرم قطبی عدد مختلط",
+formula:"z = r(cos θ + i sin θ)",
+desc:"در فرم قطبی، عدد مختلط با اندازه r و زاویه θ نمایش داده می‌شود.",
+example:"r=|z| و θ زاویه عدد مختلط است."
+}
+],
+
+geometry:[
+{
+title:"مساحت دایره",
+formula:"A = πr²",
+desc:"مساحت دایره برابر حاصل‌ضرب عدد پی در مربع شعاع است.",
+example:"اگر شعاع ۲ باشد، مساحت برابر 4π است."
+},
+{
+title:"قضیه فیثاغورس",
+formula:"a²+b²=c²",
+desc:"در مثلث قائم‌الزاویه، مجموع مربع دو ضلع قائم برابر مربع وتر است.",
+example:"اگر دو ضلع قائم ۳ و ۴ باشند، وتر ۵ است."
+}
+],
+
+trig:[
+{
+title:"رابطه بنیادی مثلثات",
+formula:"sin²θ + cos²θ = 1",
+desc:"مجموع مربع سینوس و کسینوس هر زاویه برابر یک است.",
+example:"اگر sin θ=3/5 باشد، cos θ در صورت مثبت بودن برابر 4/5 است."
+},
+{
+title:"تانژانت",
+formula:"tan θ = sin θ / cos θ",
+desc:"تانژانت زاویه برابر نسبت سینوس به کسینوس است؛ به شرط آنکه کسینوس صفر نباشد.",
+example:"tan 45° = 1"
+}
+],
+
+statistics:[
+{
+title:"میانگین حسابی",
+formula:"x̄ = (x₁+x₂+...+xₙ)/n",
+desc:"برای محاسبه میانگین، مجموع داده‌ها را بر تعداد آن‌ها تقسیم می‌کنیم.",
+example:"میانگین ۲، ۴ و ۶ برابر ۴ است."
+}
+]
+
+};
+
+let current = "all";
+
+function render(list){
+const box=document.getElementById("lessonList");
+box.innerHTML="";
+if(!list.length){
+box.innerHTML="<p>مطلبی پیدا نشد.</p>";
+return;
+}
+list.forEach(item=>{
+box.innerHTML+=`
+<div class="lesson">
+<h3>${item.title}</h3>
+<div class="formula">${item.formula}</div>
+<p class="description">${item.desc}</p>
+<p class="description"><b>مثال:</b> ${item.example}</p>
+<button onclick="saveLesson('${item.title.replace(/'/g,"")}')">☆ ذخیره مطلب</button>
+</div>`;
+});
+}
+
+function showCategory(category){
+current=category;
+document.getElementById("search").value="";
+render(data[category]||[]);
+document.getElementById("lessons").scrollIntoView({behavior:"smooth"});
+}
+
+function searchLessons(){
+const q=document.getElementById("search").value.trim().toLowerCase();
+let results=[];
+Object.values(data).forEach(items=>{
+items.forEach(item=>{
+if((item.title+" "+item.desc+" "+item.formula).toLowerCase().includes(q)){
+results.push(item);
+}
+});
+});
+render(results);
+}
+
+function saveLesson(title){
+let saved=JSON.parse(localStorage.getItem("savedMath")||"[]");
+if(!saved.includes(title)){
+saved.push(title);
+localStorage.setItem("savedMath",JSON.stringify(saved));
+alert("مطلب ذخیره شد ⭐");
+}else{
+alert("این مطلب قبلاً ذخیره شده است.");
+}
+}
+
+render(Object.values(data).flat());
+</script>
+</body>
+</html>
